@@ -1,3 +1,4 @@
+import AddTask from "../../features/AddTask/AddTask";
 import LanguageSwitcher from "../../features/LanguageSwitcher/LanguageSwitcher";
 import TaskSearch from "../../features/TaskSearch/TaskSearch";
 import ThemeToggle from "../../features/ThemeToggle/ThemeToggle";
@@ -37,6 +38,8 @@ function Header() {
         </div>
       </div>
 
+        <AddTask />
+        
       {/* Right side */}
       <div className="flex items-center gap-1 sm:gap-1.5 md:gap-2 pl-2 sm:pl-3 md:pl-4 lg:pl-6 flex-shrink-0">
         <LanguageSwitcher />

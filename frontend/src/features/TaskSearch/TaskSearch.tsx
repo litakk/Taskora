@@ -1,8 +1,12 @@
+import { useTranslation } from 'react-i18next';
+
 function TaskSearch() {
+  const { t } = useTranslation();
+
   return (
     <input
       type="text"
-      placeholder="Поиск задач..."
+      placeholder={t('taskSearch.placeholder')}
       className="
         w-full h-8 sm:h-9 px-3 sm:px-4 text-xs sm:text-sm
         rounded-lg

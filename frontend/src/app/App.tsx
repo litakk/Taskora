@@ -1,7 +1,7 @@
-import './App.css'
-import TasksTable from './features/TaskTable/TaskTable'
-import Header from './widgets/Header/Header'
+import './styles/App.css'
+import Header from '../widgets/Header/Header'
 import "antd/dist/reset.css";
+import TaskView from '../features/TaskView/TaskView';
 
 function App() {
 
@@ -10,7 +10,7 @@ function App() {
       <div className="min-h-screen bg-white dark:bg-gray-900">
         <Header />
         <main className='p-6'>
-          <TasksTable/>
+          <TaskView />
         </main>
       </div>
     </>
