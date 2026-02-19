@@ -2,7 +2,7 @@
   "tasks": [
     {
       "id": "1",
-      "status": "Todo",
+      "status": "In Progress",
       "title": "Сделать header",
       "description": "Таске надо сделать Header часть"
     },
@@ -14,9 +14,15 @@
     },
     {
       "id": "3",
-      "status": "In Progress",
+      "status": "Done",
       "title": "Сделать поиск да",
       "description": "В этой задаче необходимо"
+    },
+    {
+      "id": "a640",
+      "title": "фывфыв",
+      "description": "фыфывфыыфвфыфвыфвы",
+      "status": "Todo"
     }
   ]
 }

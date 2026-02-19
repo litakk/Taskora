@@ -13,6 +13,14 @@ export interface Task {
 
 interface TaskStoreState {
   tasks: Task[];
+
+  searchQuery: string;
+  setSearchQuery: (q: string) => void;
+
+  selectedTaskId: string | null;
+  openTaskDetail: (id: string) => void;
+  closeTaskDetail: () => void;
+
   fetchTasks: () => void;
   updateTask: (task: Task) => Promise<void>;
   addTask: (task: Omit<Task, "id">) => Promise<void>;
@@ -21,6 +29,14 @@ interface TaskStoreState {
 
 export const useTaskStore = create<TaskStoreState>((set) => ({
   tasks: [],
+
+  searchQuery: "",
+
+  setSearchQuery: (q) => set({ searchQuery: q }),
+
+  selectedTaskId: null,
+  openTaskDetail: (id) => set({ selectedTaskId: id }),
+  closeTaskDetail: () => set({ selectedTaskId: null }),
 
   fetchTasks: async () => {
     const data = await getTasks();

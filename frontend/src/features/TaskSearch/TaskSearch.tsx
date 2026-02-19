@@ -1,25 +1,40 @@
+import { AutoComplete } from 'antd';
+import { FiSearch } from 'react-icons/fi';
+import { useTaskStore } from '../../entities/task/model/taskStore';
 import { useTranslation } from 'react-i18next';
 
 function TaskSearch() {
   const { t } = useTranslation();
 
+  const tasks = useTaskStore((s) => s.tasks);
+  const searchQuery = useTaskStore((s) => s.searchQuery);
+  const setSearchQuery = useTaskStore((s) => s.setSearchQuery);
+  const openTaskDetail = useTaskStore((s) => s.openTaskDetail);
+
+  const filtered = tasks.filter((task) =>
+    task.title.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const options = filtered.map((task) => ({
+    value: task.id,
+    label: (
+      <div className="flex items-center justify-between gap-2 py-0.5">
+        <span className="text-sm font-medium truncate">{task.title}</span>
+        <span className="text-sm text-slate-400 shrink-0">{task.status}</span>
+      </div>
+    ),
+  }));
+
   return (
-    <input
-      type="text"
+    <AutoComplete
+      className="w-full"
+      options={searchQuery ? options : []}
+      value={searchQuery}
+      onSelect={(id) => { openTaskDetail(id); setSearchQuery(""); }}
+      onChange={(value) => setSearchQuery(value)}
       placeholder={t('taskSearch.placeholder')}
-      className="
-        w-full h-8 sm:h-9 px-3 sm:px-4 text-xs sm:text-sm
-        rounded-lg
-        bg-slate-100 dark:bg-slate-800
-        placeholder-slate-400 dark:placeholder-slate-500
-        text-slate-900 dark:text-slate-100
-        border border-slate-200/60 dark:border-slate-700/60
-        hover:border-slate-300 dark:hover:border-slate-600
-        focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500
-        outline-none transition-all duration-200
-        shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]
-        dark:shadow-[0_1px_2px_0_rgba(0,0,0,0.2)]
-      "
+      allowClear
+      prefix={<FiSearch className="text-slate-400" />}
     />
   );
 }

@@ -1,25 +1,10 @@
 import { useEffect, useState } from 'react';
 import TaskEditModal from "../../entities/task/ui/TaskEditModal";
-import { useTaskStore } from '../../entities/task/model/taskStore';
-import AddTask from '../../features/AddTask/AddTask';
+import { useTaskStore, type Task } from '../../entities/task/model/taskStore';
 import DeleteTask from '../../features/DeleteTask/DeleteTask';
-import TaskDetailModal from '../TaskDetailModal/TaskDetailModal';
 
 function TaskTable() {
-  const { tasks, fetchTasks } = useTaskStore();
-
-  const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
-  const [isDetailOpen, setIsDetailOpen] = useState(false);
-
-  const handleCardClick = (taskId: string) => {
-    setSelectedTaskId(taskId);
-    setIsDetailOpen(true);
-  };
-
-  const closeDetailModal = () => {
-    setIsDetailOpen(false);
-    setSelectedTaskId(null);
-  };
+  const { tasks, fetchTasks, openTaskDetail, updateTask } = useTaskStore();
 
   useEffect(() => {
     fetchTasks();
@@ -30,6 +15,8 @@ function TaskTable() {
     "In Progress": tasks.filter(t => t.status === "In Progress"),
     Done: tasks.filter(t => t.status === "Done"),
   };
+
+  const [dragOver, setDragOver] = useState<string | null>(null)
 
   return (
     <div className="
@@ -46,11 +33,23 @@ function TaskTable() {
         {Object.entries(columns).map(([status, columnTasks]) => (
           <div
             key={status}
-            className="
+            onDragOver={(e) => e.preventDefault()}
+            onDragEnter={() => setDragOver(status)}
+            onDragLeave={() => setDragOver(null)}
+
+            onDrop={(e) => {
+              const taskId = e.dataTransfer.getData("taskId")
+              const task = tasks.find(t => t.id === taskId)
+              if (task && task.status !== status) {
+                updateTask({ ...task, status: status as Task["status"] })
+              }
+              setDragOver(null)
+            }}
+
+            className={`
               flex flex-col gap-3
               w-full sm:min-w-[290px] sm:max-w-[290px] md:min-w-[320px] md:max-w-[320px] lg:min-w-[360px] lg:max-w-[360px]
-            "
-          >
+               ${dragOver === status ? "bg-blue-50 dark:bg-blue-900/20 rounded-xl" : ""} `}>
             {/* Status Header */}
             <div className="
               px-5 py-3
@@ -65,10 +64,12 @@ function TaskTable() {
             </div>
 
             {/* Task Cards */}
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3" >
               {columnTasks.map(task => (
                 <div
-                  onClick={() => handleCardClick(task.id)}
+                  draggable
+                  onDragStart={(e) => e.dataTransfer.setData("taskId", task.id)}
+                  onClick={() => openTaskDetail(task.id)}
                   key={task.id}
                   className="
                     group p-5
@@ -95,8 +96,8 @@ function TaskTable() {
 
                   {/* Кнопки действий */}
                   <div className="flex items-center gap-1 shrink-0">
-                    <DeleteTask 
-                    taskId={task.id} />
+                    <DeleteTask
+                      taskId={task.id} />
                     <TaskEditModal taskId={task.id} />
                   </div>
                 </div>
@@ -105,13 +106,6 @@ function TaskTable() {
           </div>
         ))}
       </div>
-      {selectedTaskId && (
-        <TaskDetailModal
-          taskId={selectedTaskId}
-          isOpen={isDetailOpen}
-          onClose={closeDetailModal}
-        />
-      )}
     </div>
   );
 }
