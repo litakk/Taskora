@@ -53,7 +53,7 @@ const TaskEditModal: React.FC<TaskEditModalProps> = ({ taskId }) => {
       <Button
         onClick={showModal}
         title={t('taskEdit.buttonTitle')}
-        className="text-slate-600 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200 border-slate-200 dark:border-zinc-700  min-w-[2rem] sm:min-w-[2.25rem] p-0 flex items-center justify-center"
+        className="text-slate-600 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200 border-slate-200 dark:border-zinc-700 p-0 flex items-center justify-center"
       >
         <FaEdit />
       </Button>

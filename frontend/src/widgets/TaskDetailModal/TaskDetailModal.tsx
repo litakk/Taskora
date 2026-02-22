@@ -21,7 +21,6 @@ const TaskDetailModal: React.FC<TaskDetailModalProps> = ({ taskId, isOpen, onClo
       footer={null}
       title={t('taskDetail.title')}
       classNames={{
-        content: "bg-white dark:bg-zinc-900 w-[calc(100%-2rem)] sm:w-full max-w-[calc(100vw-2rem)] sm:max-w-lg md:max-w-xl",
         header: "border-b border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 text-sm sm:text-base",
       }}
     >

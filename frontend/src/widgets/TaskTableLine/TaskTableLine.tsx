@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import TaskEditModal from "../../entities/task/ui/TaskEditModal";
-import { useTaskStore } from '../../entities/task/model/taskStore';
+import { useTaskStore, type Task } from '../../entities/task/model/taskStore';
 import DeleteTask from '../../features/DeleteTask/DeleteTask';
 import TaskDetailModal from '../TaskDetailModal/TaskDetailModal';
 
@@ -13,6 +13,13 @@ function TaskTableLine() {
 
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
+
+  const [dragOver, setDragOver] = useState<string | null>(null)
+  const [orderedTasks, setOrderedTasks] = useState<Task[]>([])
+
+  useEffect(() => {
+    setOrderedTasks(tasks)
+  }, [tasks])
 
   const handleTaskClick = (taskId: string) => {
     setSelectedTaskId(taskId);
@@ -39,8 +46,26 @@ function TaskTableLine() {
     <div className="p-4 sm:p-5 md:p-6 lg:p-8 xl:p-10 bg-slate-100 dark:bg-zinc-950 min-h-[calc(100vh-3rem)] sm:min-h-[calc(100vh-3.5rem)] md:min-h-[calc(100vh-4rem)] lg:min-h-[calc(100vh-4.5rem)]">
       {/* Список задач */}
       <div className="flex flex-col gap-2 sm:gap-3">
-        {tasks.map(task => (
+        {orderedTasks.map(task => (
           <div
+            draggable
+            onDragStart={(e) => e.dataTransfer.setData("taskId", task.id)}
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              const fromId = e.dataTransfer.getData("taskId")
+
+              setOrderedTasks(prev => {
+                const updated = [...prev]
+                const fromIndex = updated.findIndex(t => t.id === fromId)
+                const toIndex = updated.findIndex(t => t.id === task.id)
+
+                const [moved] = updated.splice(fromIndex, 1)
+                updated.splice(toIndex, 0, moved)
+
+                return updated
+              })
+
+            }}
             key={task.id}
             onClick={() => handleTaskClick(task.id)}
             className="

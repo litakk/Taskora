@@ -14,15 +14,9 @@
     },
     {
       "id": "3",
-      "status": "Done",
+      "status": "Todo",
       "title": "Сделать поиск да",
       "description": "В этой задаче необходимо"
-    },
-    {
-      "id": "a640",
-      "title": "фывфыв",
-      "description": "фыфывфыыфвфыфвыфвы",
-      "status": "Todo"
     }
   ]
 }

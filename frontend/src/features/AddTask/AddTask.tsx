@@ -62,7 +62,6 @@ const AddTask: React.FC = () => {
         className="rounded-xl sm:rounded-2xl"
         closable={{ 'aria-label': 'Custom Close Button' }}
         classNames={{
-          content: "max-w-[calc(100vw-2rem)] sm:max-w-lg md:max-w-xl",
           header: "border-b border-slate-100 dark:border-zinc-800 pb-2 sm:pb-3 text-sm sm:text-base",
           body: "pt-3 sm:pt-4 flex flex-col gap-3 sm:gap-4",
           footer: "border-t border-slate-100 dark:border-zinc-800 pt-2 sm:pt-3",
