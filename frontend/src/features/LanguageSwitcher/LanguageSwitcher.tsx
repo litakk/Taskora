@@ -20,7 +20,7 @@ function LanguageSwitcher() {
         bg-slate-100 dark:bg-slate-800
         text-slate-700 dark:text-slate-300
         border border-slate-200/60 dark:border-slate-700/60
-        hover:bg-slate-150 dark:hover:bg-slate-750
+        hover:bg-slate-200 dark:hover:bg-slate-700
         hover:border-slate-300 dark:hover:border-slate-600
         focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500
         outline-none transition-all duration-200

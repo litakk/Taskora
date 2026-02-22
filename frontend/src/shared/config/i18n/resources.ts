@@ -6,12 +6,16 @@ export const resources = {
       status: "Status",
       search: "Search...",
 
-      // TaskSearch
+      statusTodo: "Todo",
+      statusInProgress: "In Progress",
+      statusDone: "Done",
+
+      // Поиск задач
       taskSearch: {
         placeholder: "Search tasks...",
       },
 
-      // AddTask
+      // Добавление задачи
       addTaskModal: {
         title: "Create new task",
         ok: "Create",
@@ -22,7 +26,7 @@ export const resources = {
         },
       },
 
-      // Task detail
+      // Детали задачи
       taskDetail: {
         title: "Task details",
         label: {
@@ -35,12 +39,12 @@ export const resources = {
         },
       },
 
-      // Delete
+      // Удаление
       deleteTask: {
         title: "Delete task",
       },
 
-      // Edit
+      // Редактирование
       taskEdit: {
         buttonTitle: "Edit task",
         modal: {
@@ -63,12 +67,16 @@ export const resources = {
       status: "Статус",
       search: "Поиск...",
 
-      // TaskSearch
+      statusTodo: "К выполнению",
+      statusInProgress: "В процессе",
+      statusDone: "Готово",
+
+      // Поиск задач
       taskSearch: {
         placeholder: "Поиск задач...",
       },
 
-      // AddTask
+      // Добавление задачи
       addTaskModal: {
         title: "Создать новую задачу",
         ok: "Создать",
@@ -79,7 +87,7 @@ export const resources = {
         },
       },
 
-      // Task detail
+      // Детали задачи
       taskDetail: {
         title: "Детали задачи",
         label: {
@@ -92,12 +100,12 @@ export const resources = {
         },
       },
 
-      // Delete
+      // Удаление
       deleteTask: {
         title: "Удалить задачу",
       },
 
-      // Edit
+      // Редактирование
       taskEdit: {
         buttonTitle: "Редактировать задачу",
         modal: {

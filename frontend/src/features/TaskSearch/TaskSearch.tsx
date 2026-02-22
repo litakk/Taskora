@@ -3,6 +3,8 @@ import { FiSearch } from 'react-icons/fi';
 import { useTaskStore } from '../../entities/task/model/taskStore';
 import { useTranslation } from 'react-i18next';
 
+const statusKeys: Record<string, string> = { Todo: 'statusTodo', 'In Progress': 'statusInProgress', Done: 'statusDone' };
+
 function TaskSearch() {
   const { t } = useTranslation();
 
@@ -19,8 +21,8 @@ function TaskSearch() {
     value: task.id,
     label: (
       <div className="flex items-center justify-between gap-2 py-0.5">
-        <span className="text-sm font-medium truncate">{task.title}</span>
-        <span className="text-sm text-slate-400 shrink-0">{task.status}</span>
+        <span className="text-xs sm:text-sm font-medium truncate text-slate-800 dark:text-zinc-200 min-w-0">{task.title}</span>
+        <span className="text-xs sm:text-sm text-slate-400 dark:text-zinc-500 shrink-0">{t(statusKeys[task.status])}</span>
       </div>
     ),
   }));
@@ -34,7 +36,7 @@ function TaskSearch() {
       onChange={(value) => setSearchQuery(value)}
       placeholder={t('taskSearch.placeholder')}
       allowClear
-      prefix={<FiSearch className="text-slate-400" />}
+      prefix={<FiSearch className="text-slate-400 dark:text-zinc-500" />}
     />
   );
 }

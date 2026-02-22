@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import TaskEditModal from "../../entities/task/ui/TaskEditModal";
 import { useTaskStore } from '../../entities/task/model/taskStore';
 import DeleteTask from '../../features/DeleteTask/DeleteTask';
 import TaskDetailModal from '../TaskDetailModal/TaskDetailModal';
 
+const statusKeys: Record<string, string> = { Todo: 'statusTodo', 'In Progress': 'statusInProgress', Done: 'statusDone' };
+
 function TaskTableLine() {
+  const { t } = useTranslation();
   const { tasks, fetchTasks } = useTaskStore();
 
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
@@ -32,46 +36,46 @@ function TaskTableLine() {
   };
 
   return (
-    <div className="p-5 sm:p-6 lg:p-8 xl:p-10 bg-slate-100 dark:bg-zinc-950 min-h-[calc(100vh-4.5rem)]">
+    <div className="p-4 sm:p-5 md:p-6 lg:p-8 xl:p-10 bg-slate-100 dark:bg-zinc-950 min-h-[calc(100vh-3rem)] sm:min-h-[calc(100vh-3.5rem)] md:min-h-[calc(100vh-4rem)] lg:min-h-[calc(100vh-4.5rem)]">
       {/* Список задач */}
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-2 sm:gap-3">
         {tasks.map(task => (
           <div
             key={task.id}
             onClick={() => handleTaskClick(task.id)}
             className="
-              group p-4
+              group p-3 sm:p-4
               bg-white dark:bg-zinc-900
-              rounded-xl
+              rounded-lg sm:rounded-xl
               border border-slate-200 dark:border-zinc-800
               shadow-sm dark:shadow-[0_2px_16px_0_rgba(0,0,0,0.4)]
               hover:border-slate-300 dark:hover:border-zinc-600
               hover:shadow-md dark:hover:shadow-[0_4px_32px_0_rgba(0,0,0,0.6)]
               hover:bg-slate-50 dark:hover:bg-zinc-800/70
               transition-all duration-200 ease-in-out
-              flex justify-between items-center gap-4
+              flex justify-between items-center gap-3 sm:gap-4
             "
           >
             {/* Текст задачи */}
             <div className="flex-1 min-w-0">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-semibold text-slate-800 dark:text-zinc-100 block truncate">
+              <div className="flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap">
+                <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-zinc-100 block truncate min-w-0">
                   {task.title}
                 </span>
 
                 {/* Лейбл статуса */}
-                <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${statusColors[task.status]}`}>
-                  {task.status}
+                <span className={`text-[10px] sm:text-xs font-medium px-1.5 sm:px-2 py-0.5 rounded-full shrink-0 ${statusColors[task.status]}`}>
+                  {t(statusKeys[task.status])}
                 </span>
               </div>
 
-              <span className="text-xs text-slate-500 dark:text-zinc-400 mt-1 block">
+              <span className="text-[11px] sm:text-xs text-slate-500 dark:text-zinc-400 mt-1 block line-clamp-2 sm:line-clamp-none">
                 {task.description}
               </span>
             </div>
 
             {/* Действия */}
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
               <DeleteTask taskId={task.id} />
               <TaskEditModal taskId={task.id} />
             </div>

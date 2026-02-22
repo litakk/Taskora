@@ -13,7 +13,7 @@ function App() {
     <>
       <div className="min-h-screen bg-white dark:bg-gray-900">
         <Header />
-        <main className='p-6'>
+        <main className="p-4 sm:p-5 md:p-6 lg:p-8 xl:p-10">
           <TaskView />
         </main>
 

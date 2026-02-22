@@ -20,8 +20,8 @@ const DeleteTask: React.FC<Props> = ({ taskId }) => {
       onClick={handleDelete}
       className="
         flex items-center justify-center
-        w-8 h-8
-        rounded-lg
+        w-7 h-7 sm:w-8 sm:h-8
+        rounded-md sm:rounded-lg
         text-slate-400 dark:text-zinc-500
         border border-transparent
         hover:text-red-500 dark:hover:text-red-400
