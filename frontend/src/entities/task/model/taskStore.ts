@@ -8,7 +8,8 @@ export interface Task {
   id: string;
   title: string;
   status: "Todo" | "In Progress" | "Done";
-  description: string
+  description: string;
+  order: number;
 }
 
 interface TaskStoreState {
@@ -23,11 +24,11 @@ interface TaskStoreState {
 
   fetchTasks: () => void;
   updateTask: (task: Task) => Promise<void>;
-  addTask: (task: Omit<Task, "id">) => Promise<void>;
+  addTask: (task: Omit<Task, "id" | "order">) => Promise<void>;
   deleteTask: (id: string) => Promise<void>;
 }
 
-export const useTaskStore = create<TaskStoreState>((set) => ({
+export const useTaskStore = create<TaskStoreState>((set, get) => ({
   tasks: [],
 
   searchQuery: "",
@@ -56,7 +57,10 @@ export const useTaskStore = create<TaskStoreState>((set) => ({
 
 
   addTask: async (task) => {
-    const created = await createTask(task)
+    const currentTasks = get().tasks
+    const order = currentTasks.length
+
+    const created = await createTask({...task, order})
 
     set((state) => ({
       tasks: [created, ...state.tasks]

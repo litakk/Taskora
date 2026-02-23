@@ -4,19 +4,29 @@
       "id": "1",
       "status": "In Progress",
       "title": "Сделать header",
-      "description": "Таске надо сделать Header часть"
+      "description": "Таске надо сделать Header часть",
+      "order": 1
     },
     {
       "id": "2",
       "status": "Done",
       "title": "Добавить CRUD",
-      "description": "amdaksmdksdmaksd"
+      "description": "amdaksmdksdmaksd",
+      "order": 2
     },
     {
       "id": "3",
       "status": "Todo",
       "title": "Сделать поиск да",
-      "description": "В этой задаче необходимо"
+      "description": "В этой задаче необходимо",
+      "order": 3
+    },
+    {
+      "id": "4f66",
+      "title": "asdasdsd",
+      "description": "asadssad",
+      "status": "Todo",
+      "order": 0
     }
   ]
 }

@@ -22,7 +22,7 @@ const AddTask: React.FC = () => {
     await addTask({
       title,
       description,
-      status: "Todo"
+      status: "Todo",
     });
 
     setTitle('');

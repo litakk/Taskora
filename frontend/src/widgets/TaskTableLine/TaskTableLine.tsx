@@ -4,6 +4,7 @@ import TaskEditModal from "../../entities/task/ui/TaskEditModal";
 import { useTaskStore, type Task } from '../../entities/task/model/taskStore';
 import DeleteTask from '../../features/DeleteTask/DeleteTask';
 import TaskDetailModal from '../TaskDetailModal/TaskDetailModal';
+import { updateTask } from '../../entities/task/api/updateTask';
 
 const statusKeys: Record<string, string> = { Todo: 'statusTodo', 'In Progress': 'statusInProgress', Done: 'statusDone' };
 
@@ -14,7 +15,6 @@ function TaskTableLine() {
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
 
-  const [dragOver, setDragOver] = useState<string | null>(null)
   const [orderedTasks, setOrderedTasks] = useState<Task[]>([])
 
   useEffect(() => {
@@ -61,6 +61,10 @@ function TaskTableLine() {
 
                 const [moved] = updated.splice(fromIndex, 1)
                 updated.splice(toIndex, 0, moved)
+
+                updated.forEach((t, index) => {
+                  updateTask({ ...t, order: index })
+                })
 
                 return updated
               })
